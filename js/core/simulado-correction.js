@@ -1,6 +1,8 @@
 /** Fase 16 Lote 4: correção pedagógica, sem alterar progresso. */
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 import { renderSimuladoPerformance } from './simulado-performance.js';
+import { renderQuestionMedia, renderTechnicalNote } from './question-media.js';
+import { renderQuestionContext } from './question-context.js';
 const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const block=(label,value)=>value?`<p><strong>${label}:</strong> ${esc(value)}</p>`:'';
 export function renderSimuladoCorrection(session,lookup){
@@ -23,9 +25,9 @@ export function renderSimuladoCorrection(session,lookup){
   return `<article class="lesson-panel" style="margin:14px 0">
    <h3>Questão ${index+1} — ${ok?'Acerto':'Erro'}</h3>
    <p><strong>${esc(q.subtopicId||q.moduleId||'Conteúdo não identificado')}</strong></p>
-   <p>${esc(q.stem)}</p>
+   ${renderQuestionContext(q,esc)}<p>${esc(q.stem)}</p>${renderQuestionMedia(q,esc)}
    <ol style="padding-left:25px">${options}</ol>${mistake}
-   ${block('Fundamento',q.explanation)}${block('Conceito',q.concept)}
+   ${renderTechnicalNote(q,esc)}${block('Fundamento',q.explanation)}${block('Conceito',q.concept)}
    ${block('Atenção à pegadinha',q.trap)}${block('Exemplo adicional',q.newExample)}
    </article>`;
  }).join('');
