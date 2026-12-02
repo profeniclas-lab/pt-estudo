@@ -3,6 +3,7 @@ import { getTextoBase } from '../data/portugues/textos-base.js';
 import { renderQuestionMedia } from './question-media.js';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const validImage = path => typeof path === 'string' && /^assets\/questoes-reais\/[a-z0-9\/_-]+\.(png|jpe?g|webp|gif)$/i.test(path) && !path.includes('..');
+const validSource = url => typeof url==='string' && /^https:\/\/[a-z0-9.-]+(?:\/[^\s\"'<>]*)?$/i.test(url);
 const formatText = (v, fn) => fn(v).replace(/\r?\n/g, '<br>');
 const rich = (b,fn) => Array.isArray(b?.segmentos) ? b.segmentos.map(part => {
   let value = formatText(part?.texto,fn);
@@ -32,7 +33,9 @@ export function renderTextoBase(base,fn=esc){
  const html=(Array.isArray(base.blocos)?base.blocos:[]).map(b=>renderBlock(b,fn)).join('');
  const title=base.titulo?'<h3>'+fn(base.titulo)+'</h3>':'';
  const meta=[base.autor,base.fonte,base.data].filter(Boolean).map(fn).join(' · ');
- return '<section class="question-context" aria-label="Texto-base da questão"><details open><summary>Consultar texto-base completo</summary><div class="question-context-body">'+title+(meta?'<p class="question-context-meta">'+meta+'</p>':'')+html+'</div></details></section>';
+ const external = base.textoIntegralExterno===true;
+ const sourceLink = validSource(base.fonteUrl) ? '<p class="question-context-external"><a href="'+fn(base.fonteUrl)+'" target="_blank" rel="noopener noreferrer">Abrir texto integral na fonte original</a></p>' : '';
+ return '<section class="question-context" aria-label="Texto-base da questão"><details open><summary>'+(external?'Referências e material de apoio (texto integral externo)':'Consultar texto-base completo')+'</summary><div class="question-context-body">'+title+(meta?'<p class="question-context-meta">'+meta+'</p>':'')+sourceLink+html+'</div></details></section>';
 }
 export function renderQuestionContext(q,fn=esc){
  if(!q||typeof q!=='object')return '';

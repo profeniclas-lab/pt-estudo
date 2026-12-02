@@ -24,3 +24,7 @@
 .question-context-table th,.question-context-table td{border:1px solid var(--border,#ccc);padding:.55rem;text-align:left}
 .question-context-unavailable{padding:1rem;border:2px solid #aa6317;border-radius:8px}
 @media(max-width:650px){.question-context-body{padding:.75rem;max-height:60vh}}
+
+/* Preserve enunciados de sequência V/F, inclusive nos simulados. */
+.qb-question-title,.question-stem-preline {white-space:pre-line;}
+.question-context-external a {color:var(--primary,#6651a0);font-weight:700;text-decoration:underline;}

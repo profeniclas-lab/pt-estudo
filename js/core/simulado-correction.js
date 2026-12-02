@@ -25,7 +25,7 @@ export function renderSimuladoCorrection(session,lookup){
   return `<article class="lesson-panel" style="margin:14px 0">
    <h3>Questão ${index+1} — ${ok?'Acerto':'Erro'}</h3>
    <p><strong>${esc(q.subtopicId||q.moduleId||'Conteúdo não identificado')}</strong></p>
-   ${renderQuestionContext(q,esc)}<p>${esc(q.stem)}</p>${renderQuestionMedia(q,esc)}
+   ${renderQuestionContext(q,esc)}<p class="question-stem-preline">${esc(q.stem)}</p>${renderQuestionMedia(q,esc)}
    <ol style="padding-left:25px">${options}</ol>${mistake}
    ${renderTechnicalNote(q,esc)}${block('Fundamento',q.explanation)}${block('Conceito',q.concept)}
    ${block('Atenção à pegadinha',q.trap)}${block('Exemplo adicional',q.newExample)}
