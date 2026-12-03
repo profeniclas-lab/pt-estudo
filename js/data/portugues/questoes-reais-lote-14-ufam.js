@@ -166,7 +166,7 @@ export const PT_REAL_LOTE_14_UFAM_QUESTIONS = Object.freeze([
   {
     "id": "Q-REAL-UFAM-2026-004",
     "moduleId": "POR-14",
-    "subtopicId": "POR-14-003",
+    "subtopicId": "POR-14-004",
     "topic": "Predicado verbo-nominal",
     "type": "classica",
     "difficulty": "media",
@@ -266,7 +266,7 @@ export const PT_REAL_LOTE_14_UFAM_QUESTIONS = Object.freeze([
   {
     "id": "Q-REAL-UFAM-2026-006",
     "moduleId": "POR-07",
-    "subtopicId": "POR-07-005",
+    "subtopicId": "POR-07-001",
     "topic": "Emprego vocabular e adequação",
     "type": "classica",
     "difficulty": "dificil",
@@ -418,7 +418,7 @@ export const PT_REAL_LOTE_14_UFAM_QUESTIONS = Object.freeze([
   {
     "id": "Q-REAL-UFAM-2026-009",
     "moduleId": "RED-01",
-    "subtopicId": "RED-01-006",
+    "subtopicId": "RED-01-002",
     "topic": "Expressões a evitar na redação oficial",
     "type": "classica",
     "difficulty": "dificil",
@@ -467,8 +467,8 @@ export const PT_REAL_LOTE_14_UFAM_QUESTIONS = Object.freeze([
   },
   {
     "id": "Q-REAL-UFAM-2026-010",
-    "moduleId": "POR-19",
-    "subtopicId": "POR-19-003",
+    "moduleId": "POR-11",
+    "subtopicId": "POR-11-002",
     "topic": "Orações adjetivas e análise sintática do poema",
     "type": "classica",
     "difficulty": "dificil",
@@ -520,7 +520,7 @@ export const PT_REAL_LOTE_14_UFAM_QUESTIONS = Object.freeze([
   {
     "id": "Q-REAL-UFAM-2026-042",
     "moduleId": "RED-02",
-    "subtopicId": "RED-02-001",
+    "subtopicId": "RED-02-007",
     "topic": "Expedientes e elementos da redação oficial",
     "type": "classica",
     "difficulty": "dificil",
