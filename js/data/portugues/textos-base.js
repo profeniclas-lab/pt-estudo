@@ -1,8 +1,9 @@
+import { PT_TEXTOS_LOTE_11_UFSC } from './textos-base-lote-11-ufsc.js';
 import { PT_TEXTOS_LOTE_08 } from './textos-base-lote-08.js';
 import { PT_TEXTOS_LOTE_08_IFES } from './textos-base-lote-08-ifes.js';
 import { PT_TEXTOS_LOTE_09_PROCON } from './textos-base-lote-09-procon.js';
 import { PT_TEXTOS_LOTE_10_CRMV_RN } from './textos-base-lote-10-crmv-rn.js';
 import { PT_TEXTOS_LOTE_01 } from './textos-base-lote-01.js';
 /** Um texto por ID; questões e simulados recuperam o mesmo registro. */
-export const PT_TEXTOS_BASE = Object.freeze({...PT_TEXTOS_LOTE_01,...PT_TEXTOS_LOTE_08,...PT_TEXTOS_LOTE_08_IFES,...PT_TEXTOS_LOTE_09_PROCON,...PT_TEXTOS_LOTE_10_CRMV_RN});
+export const PT_TEXTOS_BASE = Object.freeze({...PT_TEXTOS_LOTE_01,...PT_TEXTOS_LOTE_08,...PT_TEXTOS_LOTE_08_IFES,...PT_TEXTOS_LOTE_09_PROCON,...PT_TEXTOS_LOTE_10_CRMV_RN,...PT_TEXTOS_LOTE_11_UFSC});
 export const getTextoBase = id => typeof id==='string' && Object.hasOwn(PT_TEXTOS_BASE,id) ? PT_TEXTOS_BASE[id] : null;
